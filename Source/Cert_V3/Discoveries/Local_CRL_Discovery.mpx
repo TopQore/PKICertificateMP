@@ -1,0 +1,65 @@
+﻿<ManagementPackFragment SchemaVersion="2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Monitoring>
+    <Discoveries>
+      <Discovery ID="SystemCenterCentral.Utilities.Certificates.LocalScriptProbe.CRL.Discovery" Enabled="false" Target="SystemCenterCentral.Utilities.Certificates.LocalCertificateStore.Registry" ConfirmDelivery="false" Remotable="false" Priority="Normal">
+        <Category>Discovery</Category>
+        <DiscoveryTypes>
+          <DiscoveryClass TypeID="SystemCenterCentral.Utilities.Certificates.CRL">
+            <Property TypeID="System!System.Entity" PropertyID="DisplayName" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLCAVersion" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLVersion" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLSignatureAlgo" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLIssuer" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLThisUpdate" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLNextUpdate" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLEntries" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLThumbprint" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CertStore" />
+            <Property TypeID="SystemCenterCentral.Utilities.Certificates.CRL" PropertyID="CRLNeedsUpdate" />
+          </DiscoveryClass>
+          <DiscoveryRelationship TypeID="SystemCenterCentral.Utilities.Certificates.CertificateStore.Hosts.SystemCenterCentral.Utilities.Certificates.CRL" />
+        </DiscoveryTypes>
+        <DataSource ID="DataSource" TypeID="SystemCenterCentral.Utilities.Certificates.CRL.DiscoveryDataSourceV2">
+          <CertStoreID>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/CertStoreID$</CertStoreID>
+          <StoreProvider>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/StoreProvider$</StoreProvider>
+          <StoreType>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/StoreType$</StoreType>
+          <IssuerIncludeRegEx>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/IssuerIncludeRegEx$</IssuerIncludeRegEx>
+          <IssuerExcludeRegEx>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/IssuerExcludeRegEx$</IssuerExcludeRegEx>
+          <Debug>false</Debug>
+          <SourceId>$MPElement$</SourceId>
+          <ManagedEntityId>$Target/Id$</ManagedEntityId>
+          <ComputerPrincipalName>$Target/Host/Property[Type="Windows!Microsoft.Windows.Computer"]/PrincipalName$</ComputerPrincipalName>
+          <StoreDisplayName>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/CertStoreName$</StoreDisplayName>
+          <TimeoutSeconds>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/ChildScriptTimeout$</TimeoutSeconds>
+          <IntervalSeconds>$Target/Property[Type="SystemCenterCentral.Utilities.Certificates.CertificateStore"]/ChildDiscoveryInterval$</IntervalSeconds>
+          <SpreadInitializationOverInterval>900</SpreadInitializationOverInterval>
+        </DataSource>
+      </Discovery>
+
+    </Discoveries>
+  </Monitoring>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="SystemCenterCentral.Utilities.Certificates.LocalScriptProbe.CRL.Discovery">
+          <Name>Discover Certificate Revocation Lists (locally)</Name>
+          <Description>Discovers Certificate Revocation Lists (CRLs). This discovery is disabled by default. Enable it for the required certificate stores using overrides.</Description>
+        </DisplayString>
+      </DisplayStrings>
+      <KnowledgeArticles>
+        <KnowledgeArticle ElementID="SystemCenterCentral.Utilities.Certificates.LocalScriptProbe.CRL.Discovery" Visible="true">
+          <MamlContent>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Summary</maml:title>
+              <maml:para>Discovers Certificate Revocation Lists (CRLs). This discovery is disabled by default. Enable it for the required certificate stores using overrides.</maml:para>
+            </maml:section>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Configuration</maml:title>
+              <maml:para>Enable this discovery for the required store instances. Configure matching StoreProvider and issuer filters on the CRL discovery and CRL Update monitor.</maml:para>
+            </maml:section>
+          </MamlContent>
+        </KnowledgeArticle>
+      </KnowledgeArticles>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPackFragment>

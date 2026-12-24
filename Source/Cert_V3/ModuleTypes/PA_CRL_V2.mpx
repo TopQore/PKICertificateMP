@@ -1,0 +1,82 @@
+﻿<ManagementPackFragment SchemaVersion="2.0" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <TypeDefinitions><ModuleTypes>
+      <ProbeActionModuleType ID="SystemCenterCentral.Utilities.Certificates.CRL.DiscoveryProbeV2" Accessibility="Internal" RunAs="SystemCenterCentral.Utilities.Certificates.HighPrivilege.SecureReference" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="CertStoreID" type="xsd:string" />
+          <xsd:element minOccurs="1" name="StoreProvider" type="xsd:string" />
+          <xsd:element minOccurs="1" name="StoreType" type="xsd:string" />
+          <xsd:element minOccurs="1" name="IssuerIncludeRegEx" type="xsd:string" />
+          <xsd:element minOccurs="1" name="IssuerExcludeRegEx" type="xsd:string" />
+          <xsd:element minOccurs="1" name="Debug" type="xsd:boolean" />
+          <xsd:element minOccurs="1" name="SourceId" type="xsd:string" />
+          <xsd:element minOccurs="1" name="ManagedEntityId" type="xsd:string" />
+          <xsd:element minOccurs="1" name="ComputerPrincipalName" type="xsd:string" />
+          <xsd:element minOccurs="1" name="StoreDisplayName" type="xsd:string" />
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" />
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PS" TypeID="Windows!Microsoft.Windows.PowerShellDiscoveryProbe">
+                <ScriptName>CRL_Verify_Script_V2.ps1</ScriptName>
+                <ScriptBody>$IncludeFileContent/Scripts/CRL_Verify_Script_V2.ps1$</ScriptBody>
+                <Parameters>
+                  <Parameter><Name>Mode</Name><Value>Discovery</Value></Parameter>
+                  <Parameter><Name>StoreName</Name><Value>$Config/CertStoreID$</Value></Parameter>
+                  <Parameter><Name>StoreProvider</Name><Value>$Config/StoreProvider$</Value></Parameter>
+                  <Parameter><Name>StoreType</Name><Value>$Config/StoreType$</Value></Parameter>
+                  <Parameter><Name>IssuerIncludeRegEx</Name><Value>$Config/IssuerIncludeRegEx$</Value></Parameter>
+                  <Parameter><Name>IssuerExcludeRegEx</Name><Value>$Config/IssuerExcludeRegEx$</Value></Parameter>
+                  <Parameter><Name>DebugParam</Name><Value>$Config/Debug$</Value></Parameter>
+                  <Parameter><Name>SourceId</Name><Value>$Config/SourceId$</Value></Parameter>
+                  <Parameter><Name>ManagedEntityId</Name><Value>$Config/ManagedEntityId$</Value></Parameter>
+                  <Parameter><Name>ComputerPrincipalName</Name><Value>$Config/ComputerPrincipalName$</Value></Parameter>
+                  <Parameter><Name>StoreDisplayName</Name><Value>$Config/StoreDisplayName$</Value></Parameter>
+                </Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+                <StrictErrorHandling>false</StrictErrorHandling>
+              </ProbeAction>
+            </MemberModules>
+            <Composition><Node ID="PS" /></Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.Discovery.Data</OutputType>
+        <InputType>System!System.BaseData</InputType>
+      </ProbeActionModuleType>
+      <ProbeActionModuleType ID="SystemCenterCentral.Utilities.Certificates.CRL.MonitorProbeV2" Accessibility="Internal" RunAs="SystemCenterCentral.Utilities.Certificates.HighPrivilege.SecureReference" Batching="false" PassThrough="false">
+        <Configuration>
+          <xsd:element minOccurs="1" name="CertStoreID" type="xsd:string" />
+          <xsd:element minOccurs="1" name="StoreProvider" type="xsd:string" />
+          <xsd:element minOccurs="1" name="StoreType" type="xsd:string" />
+          <xsd:element minOccurs="1" name="IssuerIncludeRegEx" type="xsd:string" />
+          <xsd:element minOccurs="1" name="IssuerExcludeRegEx" type="xsd:string" />
+          <xsd:element minOccurs="1" name="Debug" type="xsd:boolean" />
+          <xsd:element minOccurs="1" name="TimeoutSeconds" type="xsd:integer" />
+        </Configuration>
+        <ModuleImplementation Isolation="Any">
+          <Composite>
+            <MemberModules>
+              <ProbeAction ID="PS" TypeID="Windows!Microsoft.Windows.PowerShellPropertyBagTriggerOnlyProbe">
+                <ScriptName>CRL_Verify_Script_V2.ps1</ScriptName>
+                <ScriptBody>$IncludeFileContent/Scripts/CRL_Verify_Script_V2.ps1$</ScriptBody>
+                <Parameters>
+                  <Parameter><Name>Mode</Name><Value>Monitor</Value></Parameter>
+                  <Parameter><Name>StoreName</Name><Value>$Config/CertStoreID$</Value></Parameter>
+                  <Parameter><Name>StoreProvider</Name><Value>$Config/StoreProvider$</Value></Parameter>
+                  <Parameter><Name>StoreType</Name><Value>$Config/StoreType$</Value></Parameter>
+                  <Parameter><Name>IssuerIncludeRegEx</Name><Value>$Config/IssuerIncludeRegEx$</Value></Parameter>
+                  <Parameter><Name>IssuerExcludeRegEx</Name><Value>$Config/IssuerExcludeRegEx$</Value></Parameter>
+                  <Parameter><Name>DebugParam</Name><Value>$Config/Debug$</Value></Parameter>
+                </Parameters>
+                <TimeoutSeconds>$Config/TimeoutSeconds$</TimeoutSeconds>
+                <StrictErrorHandling>false</StrictErrorHandling>
+              </ProbeAction>
+            </MemberModules>
+            <Composition><Node ID="PS" /></Composition>
+          </Composite>
+        </ModuleImplementation>
+        <OutputType>System!System.PropertyBagData</OutputType>
+        <TriggerOnly>true</TriggerOnly>
+      </ProbeActionModuleType>
+  </ModuleTypes></TypeDefinitions>
+</ManagementPackFragment>
